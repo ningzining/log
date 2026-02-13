@@ -1,4 +1,4 @@
-module github.com/ningzining/L-log
+module github.com/ningzining/zlog
 
 go 1.25.0
 
