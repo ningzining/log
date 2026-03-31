@@ -26,6 +26,29 @@ func Init(config *Config) error {
 	return createFile(filepath.Join(config.Dir, config.Filename+".log"))
 }
 
+func New(config *Config) (*zerolog.Logger, error) {
+	level, err := zerolog.ParseLevel(config.Level)
+	if err != nil {
+		return nil, errors.Wrap(err, "parse log level")
+	}
+	err = os.MkdirAll(config.Dir, 0755)
+	if err != nil {
+		return nil, errors.Wrap(err, "create log dir")
+	}
+	err = os.MkdirAll(config.Dir, 0755)
+	if err != nil {
+		return nil, errors.Wrap(err, "create log dir")
+	}
+	zerolog.TimeFieldFormat = "2006-01-02 15:04:05.000"
+	zerolog.SetGlobalLevel(level)
+	logger := zerolog.New(newWriter(config)).
+		With().
+		Timestamp().
+		CallerWithSkipFrameCount(2).
+		Logger()
+	return &logger, nil
+}
+
 func initZeroLogger(config *Config) error {
 	level, err := zerolog.ParseLevel(config.Level)
 	if err != nil {
